@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie App — Découvrez votre prochain film</title>
+  <meta name="description" content="Movie App : explorez, recherchez et découvrez des films grâce à une interface moderne inspirée de Netflix et Spotify." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Skip link for keyboard users -->
+  <a href="#main-content" class="visually-hidden">Aller au contenu principal</a>
+
+  <!-- Full page loader -->
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="spinner" role="status" aria-label="Chargement"></div>
+  </div>
+
+  <!-- ============== HEADER ============== -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="header__logo">
+        <i class="fa-solid fa-clapperboard" aria-hidden="true"></i>
+        <span>Movie<span class="text-primary">App</span></span>
+      </div>
+
+      <div class="header__controls">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="search-input"
+            class="input"
+            placeholder="Rechercher un film…"
+            aria-label="Rechercher un film par titre ou description"
+            autocomplete="off"
+          />
+          <button id="search-clear" class="search-bar__clear" aria-label="Effacer la recherche">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+          <div id="search-history" class="search-history" role="listbox" aria-label="Historique de recherche"></div>
+        </div>
+
+        <select id="genre-filter" class="select" aria-label="Filtrer par genre">
+          <option value="all">Tous les genres</option>
+        </select>
+
+        <select id="sort-filter" class="select" aria-label="Trier les films">
+          <option value="default">Tri par défaut</option>
+          <option value="title-az">Titre A–Z</option>
+          <option value="title-za">Titre Z–A</option>
+          <option value="date-desc">Plus récents</option>
+          <option value="date-asc">Plus anciens</option>
+          <option value="rating-desc">Meilleures notes</option>
+        </select>
+
+        <button id="reset-filters" class="btn btn--ghost" aria-label="Réinitialiser les filtres">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============== HERO ============== -->
+    <section
+      class="hero"
+      style="background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1920&auto=format&fit=crop');"
+      aria-label="Bannière de présentation"
+    >
+      <div class="container">
+        <div class="hero__content">
+          <h1 class="hero__title">Plongez dans l'univers du cinéma</h1>
+          <p class="hero__subtitle">
+            Découvrez, recherchez et explorez des centaines de films à travers une expérience
+            immersive inspirée des plus grandes plateformes de streaming.
+          </p>
+          <button id="hero-discover" class="btn btn--primary">
+            <i class="fa-solid fa-play" aria-hidden="true"></i>
+            Découvrir
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== CATALOG ============== -->
+    <section class="section container" id="catalog">
+      <div class="section__header">
+        <div>
+          <h2>Catalogue de films</h2>
+          <p id="results-count" class="text-muted mt-sm">Chargement…</p>
+        </div>
+      </div>
+
+      <div class="movie-grid" id="movie-grid" aria-live="polite"></div>
+
+      <div class="load-more-wrap hidden" id="load-more-wrap">
+        <button id="load-more" class="btn btn--secondary">
+          <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+          Charger plus de films
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        &copy; 2026 Movie App — Construit avec <i class="fa-solid fa-heart text-primary" aria-hidden="true"></i>
+        en HTML, CSS &amp; JavaScript. Données fournies par
+        <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============== MODAL ============== -->
+  <div class="modal-overlay" id="movie-modal-overlay" aria-hidden="true">
+    <div
+      class="modal"
+      id="movie-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    ></div>
+  </div>
+
+  <!-- ============== TOASTS ============== -->
+  <div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+  <!-- ============== BACK TO TOP ============== -->
+  <button id="back-to-top" class="back-to-top" aria-label="Retour en haut de la page">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

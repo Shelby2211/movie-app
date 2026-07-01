@@ -1,0 +1,68 @@
+/* ==========================================================================
+   variables.css — Design tokens for Movie App
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-bg: #0F0F0F;
+  --color-surface: #1B1B1B;
+  --color-surface-glass: rgba(27, 27, 27, 0.6);
+  --color-primary: #E50914;
+  --color-primary-hover: #ff1a25;
+  --color-secondary: #1DB954;
+  --color-secondary-hover: #21d65f;
+  --color-text: #FFFFFF;
+  --color-muted: #B3B3B3;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --color-danger: #E50914;
+  --color-success: #1DB954;
+
+  /* Typography */
+  --font-main: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-display: 'Poppins', 'Inter', sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.5rem;
+  --fs-xl: 2rem;
+  --fs-2xl: 2.75rem;
+  --fs-3xl: 3.5rem;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-glow-primary: 0 0 24px rgba(229, 9, 20, 0.35);
+  --shadow-glow-secondary: 0 0 24px rgba(29, 185, 84, 0.3);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 450ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --container-max: 1400px;
+  --header-height: 72px;
+  --z-header: 100;
+  --z-modal: 1000;
+  --z-toast: 1100;
+  --z-back-to-top: 90;
+
+  /* Blur */
+  --blur-glass: blur(16px);
+}
